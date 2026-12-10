@@ -1,4 +1,4 @@
-﻿"""Практическое занятие 08. NumPy: массивы, форма, индексация и срезы.
+"""Практическое занятие 08. NumPy: массивы, форма, индексация и срезы.
 
 Запуск: python lab08_numpy.py
 """
@@ -74,3 +74,51 @@ print("shape:", fragment.shape)
 corner = matrix[-2:, -2:]
 print("угловой блок 2x2:\n", corner)
 print("shape:", corner.shape)
+
+# ===== Задание 5. Изменение массива с помощью срезов =====
+print("\n=== Задание 5 ===")
+# Сначала примеры из условия.
+vector = np.array([10, 20, 30, 40, 50])
+vector[1:4] = 0
+print("vector после vector[1:4] = 0:", vector)
+
+small_matrix = np.arange(1, 10).reshape(3, 3)
+small_matrix[0, :] = -1
+small_matrix[1:, 1:] = 9
+print("small_matrix после замен:\n", small_matrix)
+
+# changed_hours — независимая копия hours.
+changed_hours = hours.copy()
+changed_hours[2:5] = 99
+changed_hours[::2] = -1
+print("changed_hours:", changed_hours)
+print("исходный hours:", hours)
+
+# .copy() создаёт независимый массив. Если написать changed_hours = hours,
+# обе переменные будут ссылаться на один и тот же объект, и присваивание
+# по срезу изменит не только changed_hours, но и исходный hours.
+
+# changed_matrix — независимая копия matrix.
+changed_matrix = matrix.copy()
+changed_matrix[1, :] = 0
+changed_matrix[:, -1] = -1
+changed_matrix[1:4, 1:4] = 100
+print("changed_matrix:\n", changed_matrix)
+print("исходная matrix:\n", matrix)
+
+# ===== Задание 6. Изменение формы =====
+print("\n=== Задание 6 ===")
+numbers = np.arange(12)
+table = numbers.reshape(3, 4)
+transposed = table.T
+
+print("numbers:", numbers)
+print("numbers.shape:", numbers.shape)
+print("table:\n", table)
+print("table.shape:", table.shape)
+print("transposed:\n", transposed)
+print("transposed.shape:", transposed.shape)
+
+# reshape(3, 4) работает: 3 * 4 = 12, а в numbers ровно 12 элементов.
+# reshape(5, 3) вызовет ValueError: 5 * 3 = 15, а элементов всего 12.
+# reshape не создаёт и не удаляет элементы, он только меняет форму массива.
