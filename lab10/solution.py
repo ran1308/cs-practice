@@ -1,4 +1,4 @@
-﻿"""Практическое занятие 10. NumPy: матрицы, тензоры и np.linalg."""
+"""Практическое занятие 10. NumPy: матрицы, тензоры и np.linalg."""
 
 import numpy as np
 
@@ -42,3 +42,41 @@ def matrix_vector_product(
     left = np.asarray(matrix, dtype=float)
     right = np.asarray(vector, dtype=float)
     return (left @ right).tolist()
+
+
+def matrix_multiply(
+    left: list[list[float]],
+    right: list[list[float]],
+) -> list[list[float]]:
+    """Матричное произведение left @ right как обычный список списков."""
+    return (np.asarray(left, dtype=float) @ np.asarray(right, dtype=float)).tolist()
+
+
+def transpose_matrix(matrix: list[list[float]]) -> list[list[float]]:
+    """Транспонирует матрицу: строки становятся столбцами."""
+    return np.asarray(matrix, dtype=float).T.tolist()
+
+
+def solve_system(
+    matrix: list[list[float]],
+    vector: list[float],
+) -> list[float]:
+    """Решает квадратную систему matrix @ x = vector."""
+    solution = np.linalg.solve(
+        np.asarray(matrix, dtype=float),
+        np.asarray(vector, dtype=float),
+    )
+    return np.round(solution, 6).tolist()
+
+
+def tensor_channel_mean(tensor: list) -> list:
+    """Усредняет последнюю ось тензора: например RGB-каналы изображения."""
+    return np.asarray(tensor, dtype=float).mean(axis=-1).tolist()
+
+
+def point_distance(first: list[float], second: list[float]) -> float:
+    """Евклидово расстояние между двумя точками-векторами."""
+    distance = np.linalg.norm(
+        np.asarray(first, dtype=float) - np.asarray(second, dtype=float)
+    )
+    return round(float(distance), 6)
